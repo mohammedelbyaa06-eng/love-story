@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Love Haneen ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+background:linear-gradient(135deg,#ffd6e7,#ffb6d9,#ff91c8,#ffb6d9,#ffd6e7);
+
+font-family:'Cairo',sans-serif;
+}
+
+/* ===== Hearts ===== */
+
+.hearts{
+position:absolute;
+inset:0;
+overflow:hidden;
+z-index:1;
+}
+
+.heart{
+position:absolute;
+top:-100px;
+animation:fall linear infinite;
+opacity:.25;
+}
+
+@keyframes fall{
+from{transform:translateY(-100px);}
+to{transform:translateY(120vh);}
+}
+
+/* ===== Envelope Scene ===== */
+
+.scene{
+position:relative;
+z-index:5;
+perspective:1800px;
+}
+
+.envelope{
+position:relative;
+width:420px;
+height:280px;
+transform-style:preserve-3d;
+transition:1s ease;
+}
+
+/* Body */
+.envelope-body{
+position:absolute;
+bottom:0;
+width:100%;
+height:220px;
+background:linear-gradient(145deg,#f9e5c9,#efd3a7);
+border-radius:8px;
+box-shadow:0 25px 60px rgba(0,0,0,.25);
+overflow:hidden;
+}
+
+.envelope-body::before{
+content:"";
+position:absolute;
+inset:0;
+background:repeating-linear-gradient(
+45deg,
+rgba(255,255,255,.12) 0px,
+rgba(255,255,255,.12) 8px,
+transparent 8px,
+transparent 16px
+);
+opacity:.35;
+}
+
+/* Flap */
+.flap{
+position:absolute;
+top:10px;
+width:0;
+height:0;
+border-left:210px solid transparent;
+border-right:210px solid transparent;
+border-top:140px solid #eac793;
+transform-origin:top;
+transition:1s ease;
+z-index:10;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg) translateY(-10px);
+}
+
+/* Ribbon */
+.ribbon::before,
+.ribbon::after{
+content:"";
+position:absolute;
+top:125px;
+width:120px;
+height:28px;
+background:#ff4d94;
+border-radius:10px;
+z-index:20;
+transition:1s;
+}
+
+.ribbon::before{
+left:95px;
+transform:rotate(20deg);
+}
+
+.ribbon::after{
+right:95px;
+transform:rotate(-20deg);
+}
+
+.envelope.open .ribbon::before{
+transform:translateX(-200px) rotate(40deg);
+opacity:0;
+}
+
+.envelope.open .ribbon::after{
+transform:translateX(200px) rotate(-40deg);
+opacity:0;
+}
+
+/* Title on envelope */
+.title{
+position:absolute;
+width:100%;
+top:130px;
+text-align:center;
+font-family:'Great Vibes',cursive;
+font-size:40px;
+color:#9c355f;
+z-index:15;
+}
+
+/* ===== Letter FULLSCREEN ===== */
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(8px);
+
+display:flex;
+justify-content:center;
+align-items:flex-start;
+
+padding-top:30px;
+
+opacity:0;
+pointer-events:none;
+transition:1s ease;
+
+z-index:9999;
+}
+
+.overlay.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.full-letter{
+width:92vw;
+height:90vh;
+
+background:#fffdf7;
+border-radius:20px;
+
+padding:40px;
+
+overflow:auto;
+
+box-shadow:0 30px 80px rgba(0,0,0,.4);
+
+transform:translateY(60px) scale(.9);
+transition:1s ease;
+}
+
+.overlay.show .full-letter{
+transform:translateY(0) scale(1);
+}
+
+/* ===== Button ===== */
+
+button{
+margin-top:40px;
+border:none;
+padding:16px 34px;
+border-radius:50px;
+background:#ff1493;
+color:white;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(255,20,147,.35);
+transition:.3s;
+z-index:10;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* ===== Heart Burst ===== */
+
+.burst{
+position:absolute;
+font-size:24px;
+pointer-events:none;
+animation:burst 2s forwards;
+z-index:9998;
+}
+
+@keyframes burst{
+0%{opacity:1;transform:translate(0,0) scale(.5);}
+100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.8);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="scene">
+
+<div class="envelope" id="envelope">
+
+<div class="ribbon"></div>
+<div class="flap"></div>
+<div class="envelope-body"></div>
+
+<div class="title">My Love Haneen ❤️</div>
+
+</div>
+
+</div>
+
+<button id="openBtn">
+دوسي عشان يفتح يا قلبي 🙈💗
+</button>
+
+<!-- FULL SCREEN LETTER -->
+<div class="overlay" id="overlay">
+
+<div class="full-letter">
+
+<h2>My Love Haneen ❤️</h2>
+
+<p>
+أول حاجة كده... أنا عارف إنك زعلتي مني، وعندك حق تزعلي لو حسيتِ إني رديت بطريقة ضايقتك.<br><br>
+
+بس والله يا قلبي لما قلت "يا نعم" ماكنتش أقصد خالص المعنى اللي وصلك.<br><br>
+
+إنتِ آخر حد ممكن أزعله أو أزهقه.<br><br>
+
+لو الكلمة ضايقتك فأنا آسف يا حبيبتي ❤️<br><br>
+
+وبعيدًا عن الزعل...<br><br>
+
+إنتِ من أجمل الحاجات اللي حصلتلي، وبحبك وبحب ضحكتك وبحبك إنتِ زي ما إنتِ ❤️<br><br>
+
+فممكن نبطل زعل؟ 🥺❤️<br><br>
+
+Forever Yours ❤️<br>
+Mohammed
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* hearts */
+const hearts=document.getElementById("hearts");
+
+for(let i=0;i<120;i++){
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(10+Math.random()*30)+"px";
+h.style.animationDuration=(5+Math.random()*8)+"s";
+h.style.animationDelay=Math.random()*5+"s";
+hearts.appendChild(h);
+}
+
+/* burst */
+function explode(){
+for(let i=0;i<70;i++){
+const h=document.createElement("div");
+h.className="burst";
+h.innerHTML="❤️";
+
+h.style.left="50%";
+h.style.top="45%";
+
+h.style.setProperty("--x",(Math.random()*800-400)+"px");
+h.style.setProperty("--y",(Math.random()*800-400)+"px");
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),2000);
+}
+}
+
+/* open */
+const btn=document.getElementById("openBtn");
+const envelope=document.getElementById("envelope");
+const overlay=document.getElementById("overlay");
+
+btn.addEventListener("click",()=>{
+
+explode();
+
+setTimeout(()=>{
+
+envelope.style.opacity="0";
+btn.style.opacity="0";
+
+overlay.classList.add("show");
+
+/* 🔥 التعديل الوحيد: الانتقال لـ final */
+setTimeout(()=>{
+window.location.href="final.html";
+},10000);
+
+},700);
+
+});
+
+</script>
+
+</body>
+</html>

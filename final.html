@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Forever ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ff9acb,#ffb6d9,#ff7fb5);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* ================= CURTAINS ================= */
+
+.curtain{
+position:fixed;
+top:0;
+width:50%;
+height:100vh;
+background:linear-gradient(145deg,#7a001c,#ff0033);
+z-index:10;
+transition:2s ease;
+}
+
+.left{left:0;}
+.right{right:0;}
+
+.open.left{transform:translateX(-100%);}
+.open.right{transform:translateX(100%);}
+
+/* ================= BABY TEXT ================= */
+
+#babyText{
+position:absolute;
+top:45%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:34px;
+font-weight:bold;
+color:white;
+opacity:0;
+transition:1s;
+z-index:5;
+}
+
+#babyText.show{opacity:1;}
+
+/* ================= MAIN ================= */
+
+.container{
+display:flex;
+width:100%;
+height:100vh;
+opacity:0;
+transition:1s;
+}
+
+.container.show{opacity:1;}
+
+.left,.right{
+width:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* ================= CANVAS ================= */
+
+canvas{
+width:520px;
+height:520px;
+image-rendering:pixelated;
+transition:transform 0.2s;
+}
+
+/* ================= TEXT ================= */
+
+#text{
+font-family:monospace;
+font-size:18px;
+line-height:2;
+
+background:linear-gradient(90deg,#ff2d2d,#ff9900);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+white-space:pre-wrap;
+max-width:90%;
+}
+
+/* ================= HEART GLOW ================= */
+
+.glow{
+filter:drop-shadow(0 0 12px #ff2d2d);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CURTAINS -->
+<div class="curtain left" id="left"></div>
+<div class="curtain right" id="right"></div>
+
+<!-- BABY TEXT -->
+<div id="babyText">ALWAYS LOVE U BABY ❤️</div>
+
+<!-- MAIN -->
+<div class="container" id="main">
+
+<div class="left">
+<canvas id="canvas" width="200" height="200"></canvas>
+</div>
+
+<div class="right">
+<div id="text"></div>
+</div>
+
+</div>
+
+<script>
+
+const left=document.getElementById("left");
+const right=document.getElementById("right");
+const baby=document.getElementById("babyText");
+const main=document.getElementById("main");
+
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+const text=document.getElementById("text");
+
+let pixels=[];
+let index=0;
+let t=0;
+
+/* ================= HEART SHAPE FIX ================= */
+
+function isHeart(x,y){
+
+let dx = (x - 100) / 14;
+let dy = (y - 100) / 14;
+
+/* corrected orientation */
+let a = dx*dx + dy*dy - 1;
+
+return (a*a*a - dx*dx*dy*dy*dy) < 0;
+}
+
+/* build pixels */
+for(let y=0;y<200;y++){
+for(let x=0;x<200;x++){
+if(isHeart(x,y)){
+pixels.push({x,y});
+}
+}
+}
+
+/* ================= SEQUENCE ================= */
+
+setTimeout(()=>{
+
+left.classList.add("open");
+right.classList.add("open");
+
+setTimeout(()=>{
+
+baby.classList.add("show");
+
+setTimeout(()=>{
+
+baby.classList.remove("show");
+
+setTimeout(()=>{
+
+main.classList.add("show");
+
+drawHeart();
+
+},1000);
+
+},2000);
+
+},1500);
+
+},800);
+
+/* ================= HEART DRAW ================= */
+
+function drawHeart(){
+
+if(index >= pixels.length){
+
+setTimeout(typeText, 500);  // ✅ FIX: trigger text
+return;
+}
+
+t++;
+
+/* pulse */
+let scale = 1.35 + Math.sin(t/5) * 0.18;
+canvas.style.transform = `scale(${scale})`;
+
+let p = pixels[index];
+
+ctx.fillStyle = "#ff2d2d";
+ctx.fillRect(p.x, p.y, 1, 1);
+
+index++;
+
+setTimeout(drawHeart,4);
+}
+
+/* ================= TEXT TYPE ================= */
+
+const message = `My dearest Hannen, I want you to always know that no matter what happens between us, I will always love you. You will always be my life partner, the love of my heart, the refuge of my soul, the home of my body. I will always love you from the depths of my heart, and soon you will be my wife, in my own home. We will remember these memories when I lie with my head in your lap, you stroking my hair, and we will talk and joke, and we will laugh about them together. I will always love you, my little one.`;
+
+let i=0;
+
+function typeText(){
+
+text.innerHTML = ""; // ✅ reset
+i = 0;
+
+function run(){
+text.innerHTML += message[i];
+i++;
+
+if(i < message.length){
+setTimeout(run,18);
+}
+}
+
+run();
+}
+
+</script>
+
+</body>
+</html>
